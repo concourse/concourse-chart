@@ -21,7 +21,7 @@ image: concourse/concourse
 ##      of `concourse/concourse`.
 ## Ref: https://hub.docker.com/r/concourse/concourse/tags/
 ##
-imageTag: "8.2.3"
+imageTag: "8.3.3"
 
 ## Specific image digest to use in place of a tag.
 ## Ref: https://kubernetes.io/docs/concepts/configuration/overview/#container-images
@@ -939,6 +939,7 @@ concourse:
       database: concourse
 
       ## InfluxDB server username.
+      ## A password can be provided at secrets.influxdbPassword
       ##
       username:
 
@@ -3531,6 +3532,7 @@ secrets:
 
   ## If influxdb metrics are enabled and authentication is required,
   ## provide a password here to authenticate with the influxdb server configured.
+  ## If no password is actually required, set this to an empty string.
   ##
   influxdbPassword:
 
