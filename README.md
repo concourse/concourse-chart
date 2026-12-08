@@ -437,7 +437,7 @@ printf "%s:%s" "concourse" "$(openssl rand -base64 24)" > local-users
 
 Make a directory for each secret and then move generated credentials into appropriate directories.
 ```console
-mkdir concourse web worker
+mkdir web worker
 
 # worker secrets
 mv host-key.pub worker/host-key-pub
@@ -451,9 +451,9 @@ cp worker/worker-key-pub web/worker-key-pub
 mv local-users web/local-users
 
 # other concourse secrets (there may be more than the 3 listed below)
-mv encryption-key concourse/encryption-key
-mv postgresql-password concourse/postgresql-password
-mv postgresql-user concourse/postgresql-user
+mv encryption-key web/encryption-key
+mv postgresql-password web/postgresql-password
+mv postgresql-user web/postgresql-user
 ```
 
 Then create the secrets from each of the 3 directories:
@@ -462,8 +462,6 @@ Then create the secrets from each of the 3 directories:
 kubectl create secret generic [my-release]-worker --from-file=worker/
 
 kubectl create secret generic [my-release]-web --from-file=web/
-
-kubectl create secret generic [my-release]-concourse --from-file=concourse/
 ```
 
 Make sure you clean up after yourself.
